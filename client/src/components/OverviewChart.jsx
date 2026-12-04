@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { ResponsiveLine } from "@nivo/line";
 import { useTheme } from "@mui/material";
 import { useGetSalesQuery } from "../state/api";
@@ -42,7 +43,7 @@ const OverviewChart = ({ isDashboard = false, view }) => {
     );
 
     return [[totalSalesLine], [totalUnitsLine]];
-  }, [data]);
+  }, [data, theme.palette.secondary]);
 
   if (!data || isLoading) return "Loading...";
 
@@ -163,6 +164,11 @@ const OverviewChart = ({ isDashboard = false, view }) => {
       }
     />
   );
+};
+
+OverviewChart.propTypes = {
+  isDashboard: PropTypes.bool,
+  view: PropTypes.string,
 };
 
 export default OverviewChart;

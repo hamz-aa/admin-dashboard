@@ -49,7 +49,7 @@ export const getTransactions = async (req, res) => {
       return sortFormatted;
     };
 
-    const sortFormatted = Boolean(sort) ? generateSort() : {};
+    const sortFormatted = sort ? generateSort() : {};
 
     const transactions = await Transaction.find({
       $or: [
@@ -60,10 +60,6 @@ export const getTransactions = async (req, res) => {
       .sort(sortFormatted)
       .skip(page * pageSize)
       .limit(pageSize);
-
-    const total = await Transaction.countDocuments({
-      name: { $regex: search, $options: "i" },
-    });
 
     const total2 = await Transaction.countDocuments();
 

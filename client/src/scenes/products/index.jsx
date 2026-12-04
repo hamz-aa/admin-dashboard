@@ -1,4 +1,5 @@
 import { useState } from "react";
+import PropTypes from "prop-types";
 import {
   Box,
   Card,
@@ -79,6 +80,23 @@ const Product = ({
       </Collapse>
     </Card>
   );
+};
+
+const statShape = PropTypes.shape({
+  yearlySalesTotal: PropTypes.number,
+  yearlyTotalSoldUnits: PropTypes.number,
+});
+
+Product.propTypes = {
+  _id: PropTypes.string.isRequired,
+  name: PropTypes.string,
+  description: PropTypes.string,
+  price: PropTypes.number,
+  rating: PropTypes.number,
+  category: PropTypes.string,
+  supply: PropTypes.number,
+  // the API returns an array of stat documents per product
+  stat: PropTypes.oneOfType([PropTypes.arrayOf(statShape), statShape]),
 };
 
 const Products = () => {

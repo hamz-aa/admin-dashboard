@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { Search } from "@mui/icons-material";
 import { IconButton, TextField, InputAdornment } from "@mui/material";
 import {
@@ -41,6 +42,12 @@ const DataGridCustomToolbar = ({ searchInput, setSearchInput, setSearch }) => {
       </FlexBetween>
     </GridToolbarContainer>
   );
+};
+
+DataGridCustomToolbar.propTypes = {
+  searchInput: PropTypes.string,
+  setSearchInput: PropTypes.func,
+  setSearch: PropTypes.func,
 };
 
 export default DataGridCustomToolbar;
