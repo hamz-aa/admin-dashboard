@@ -1,7 +1,8 @@
 import { Box, Typography, useTheme } from "@mui/material";
+import PropTypes from "prop-types";
 import FlexBetween from "./FlexBetween";
 
-const StatBox = ({ title, value, increase, icon, description }) => {
+const StatBox = ({ title, value, increase, description }) => {
   const theme = useTheme();
 
   return (
@@ -40,6 +41,13 @@ const StatBox = ({ title, value, increase, icon, description }) => {
       </FlexBetween>
     </Box>
   );
+};
+
+StatBox.propTypes = {
+  title: PropTypes.string.isRequired,
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  increase: PropTypes.string,
+  description: PropTypes.string,
 };
 
 export default StatBox;

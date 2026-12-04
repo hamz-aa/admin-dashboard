@@ -27,6 +27,20 @@ export const getDashboardStats = async (req, res) => {
     // Overall Stats
     const overallStat = await OverallStat.find({ year: currentYear });
 
+    // empty database: return a clean empty result instead of crashing
+    if (overallStat.length === 0) {
+      return res.status(200).json({
+        totalCustomers: 0,
+        yearlyTotalSoldUnits: 0,
+        yearlySalesTotal: 0,
+        monthlyData: [],
+        salesByCategory: {},
+        thisMonthStat: {},
+        todayStat: {},
+        transaction,
+      });
+    }
+
     const {
       totalCustomers,
       yearlyTotalSoldUnits,
@@ -35,13 +49,12 @@ export const getDashboardStats = async (req, res) => {
       salesByCategory,
     } = overallStat[0];
 
-    const thisMonthStat = overallStat[0].monthlyData.find(({ month }) => {
-      return month === currentMonth;
-    });
+    const thisMonthStat =
+      overallStat[0].monthlyData.find(({ month }) => month === currentMonth) ??
+      {};
 
-    const todayStat = overallStat[0].dailyData.find(({ date }) => {
-      return date === currentDay;
-    });
+    const todayStat =
+      overallStat[0].dailyData.find(({ date }) => date === currentDay) ?? {};
 
     res.status(200).json({
       totalCustomers,

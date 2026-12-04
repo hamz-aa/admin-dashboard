@@ -1,0 +1,28 @@
+{
+  "name": "admin-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Commerce platform back-office (admin dashboard) - MERN",
+  "engines": {
+    "node": ">=24",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+    "ci:all": "npm ci && npm ci --prefix client && npm ci --prefix server",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "lint": "npm run lint --prefix client && npm run lint --prefix server",
+    "build": "npm run build --prefix client",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --prefix server --if-present && npm run test --prefix client --if-present",
+    "db:up": "docker compose -f docker-compose.dev.yml up -d",
+    "db:down": "docker compose -f docker-compose.dev.yml down",
+    "seed": "npm run seed --prefix server",
+    "seed:reset": "npm run seed:reset --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.3.3"
+  }
+}

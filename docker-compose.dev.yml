@@ -1,0 +1,13 @@
+# Dev-only database. Start with: npm run db:up
+services:
+  mongo:
+    image: mongo:7
+    container_name: admin-dashboard-mongo
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MONGO_HOST_PORT:-27117}:27017"
+    volumes:
+      - admin_dashboard_mongo_data:/data/db
+
+volumes:
+  admin_dashboard_mongo_data:

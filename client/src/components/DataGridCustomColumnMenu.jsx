@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import {
   GridColumnMenuContainer,
   GridFilterMenuItem,
@@ -17,6 +18,12 @@ const CustomColumnMenu = (props) => {
       <HideGridColMenuItem onClick={hideMenu} column={currentColumn} />
     </GridColumnMenuContainer>
   );
+};
+
+CustomColumnMenu.propTypes = {
+  hideMenu: PropTypes.func,
+  currentColumn: PropTypes.object,
+  open: PropTypes.bool,
 };
 
 export default CustomColumnMenu;
